@@ -1,0 +1,286 @@
+# How to analyze the facts
+
+## Method A. Hidden Profit Analytics
+
+Falling margins, rising costs, unprofitable work or uncertain payback.
+
+Evidence
+- The job or segment, and a comparable period
+- Approved estimate and actual direct cost for the same scope
+- Any approved change in scope, volume, price or mix
+
+Rules
+- Cost variance = actual direct cost - approved estimated cost.
+- Gross margin = (revenue - direct cost) / revenue. Express a change in percentage points.
+- Compare like-for-like work. Separate price, mix, quantity and unit cost when the data supports it.
+- For ad spend, trace source to won work to collected amounts and flag attribution gaps.
+
+Exclusions
+- Approved scope changes are not overruns.
+- A variance is not recoverable profit.
+
+Alternative explanation — The scope, material prices or job mix changed after the estimate was approved, so the estimate is the wrong comparison.
+Stop condition — Stop if approved changes explain at least 90% of the variance on the sampled jobs.
+
+Records and fields
+- Estimating or job file (job ID, approved estimate, approved date, approved changes)
+- Accounting or job costing (job ID, labor cost, material cost, subcontract cost, revenue)
+
+Worksheet — Cost variance bridge
+
+## Method B. AI Opportunity Assessment
+
+AI adoption, document extraction, repetitive decisions or training priorities.
+
+Evidence
+- One recent task and its input format
+- Frequency, current decision rules and who reviews the result
+- What happens when the result is wrong
+
+Rules
+- Compare leaving it alone, improving the process, an existing software feature, rules-based automation and AI.
+- Stable structured input favors a rules-based import.
+- Variable documents favor a small human-reviewed pilot with named fields.
+
+Exclusions
+- A test can fail. Do not plan savings before it passes.
+- If the task is small, no AI is a good answer.
+
+Alternative explanation — A process change or a feature in software you already pay for could remove the task without new automation.
+Stop condition — Stop if reviewers correct more than 10% of critical fields, or if checking takes as long as typing.
+
+Records and fields
+- Inbox or intake folder (document ID, received date, sender type, layout)
+- Order or records system (record ID, entered by role, entered time, corrections)
+
+Worksheet — Rules versus AI pilot matrix
+
+## Method C. Business Data Assessment
+
+Conflicting reports, missing visibility, unreliable KPIs or data readiness.
+
+Evidence
+- The business decision the number supports
+- What one row means in each source report, the date basis and the status definitions
+- The key that joins the reports
+
+Rules
+- Compare the same population over the same period.
+- Keep booked, completed, invoiced and collected amounts separate.
+- Check missing keys, duplicates, unmatched records and one-to-many joins before adding anything up.
+
+Exclusions
+- A difference between two measures is not leakage.
+
+Alternative explanation — Both reports are right and measure different things, for example completed work against cash received.
+Stop condition — Stop if the sampled difference is fully explained by timing and status definitions.
+
+Records and fields
+- Operational system (record ID, status, completed date, amount)
+- Accounting (record ID, invoice date, payment date, amount)
+
+Worksheet — KPI definition and source reconciliation
+
+## Method D. Operational Efficiency Assessment
+
+Delays, repeated entry, spreadsheet rebuilding, queues and vendor handoffs.
+
+Evidence
+- The last case, each handoff and who does it by role
+- Affected cases last month and extra active minutes per case when known
+- Elapsed waiting time, kept separate from active time
+
+Rules
+- Staff hours per period = affected cases x extra active minutes per case / 60.
+- Waiting time is delay. It is never counted as labor.
+- Count repeated touches only when the time given is per touch.
+
+Exclusions
+- Capacity released is not a payroll reduction.
+- Times that overlap are not added together.
+
+Alternative explanation — The delay may come from missing information at the start, not from the step where work waits.
+Stop condition — Use the baseline the person has, such as active minutes, waiting hours, cycle time or late count. Compare the same measure on similar work. Stop after two weeks if it is not on track for the agreed target, such as less than a third lower when the target is half, or if errors rise. If there is no baseline, measure it first.
+
+Records and fields
+- Work log or tracking sheet (case ID, step, start time, finish time, role)
+- Destination system (case ID, entry time, corrections)
+
+Worksheet — Touch-time breakdown and bottleneck checklist
+
+## Method E. Revenue Leakage Assessment
+
+Completed but unbilled jobs, missed change orders, underbilling or dropped quotes.
+
+Evidence
+- The event that should trigger a bill
+- A completed-work list and an invoice list at the same level
+- The match key, normal billing lag and known exceptions
+
+Rules
+- Match at the job or line level. Keep IDs as text, including leading zeros.
+- Keep unbilled, billed but unpaid, and unconverted quotes separate.
+- Take out credits, cancellations, deposits, bundled jobs and work inside the normal billing lag.
+- Take warranty work out of customer billing, then check it under Method F for a manufacturer or distributor claim. If the main problem is unbilled work, keep Method E and list possible warranty claims separately in the worksheet. Do not add turns.
+
+Exclusions
+- No revenue is assigned to open quotes without evidence.
+- The same job can appear in more than one report. Do not add these amounts to another total.
+
+Alternative explanation — The job may be warranty work, bundled into another invoice, or still inside your normal billing lag.
+Stop condition — Stop checking customer billing when every sampled exception has a valid reason for having no invoice.
+
+Records and fields
+- Dispatch or job system (job ID, completed date, job type, billable flag, amount)
+- Accounting (invoice number, job ID, invoice date, line amount, credit)
+
+Worksheet — Potential billing exceptions
+
+## Method F. Warranty Claim Recovery
+
+Warranty repairs where a manufacturer, distributor or supplier may pay back labor or parts.
+
+Evidence
+- Warranty jobs completed in the period and the claim status of each
+- Reimbursement terms and filing window, as the person states them or as their records show
+- Whether the customer was charged for any warranty-covered labor or parts
+
+Rules
+- Warranty work with no customer charge is excluded from customer billing under Method E. Check here whether a third party pays a claim for it.
+- Keep filed and paid, filed and pending, filed and denied, unfiled inside the filing window, and unfiled past the window separate.
+- Possible recovery = sum of stated claim values for unfiled claims still inside the filing window. Claims past the window are a lost amount, not a recoverable one.
+- Use a claim value only when the person supplied it or it appears on their records. Never use the shop's own labor rate as the claim value.
+- If a customer was charged for labor or parts the warranty covered, list it separately as a refund and complaint risk. It is not recovery.
+- Goodwill repairs outside the manufacturer warranty have no claim. Exclude them.
+
+Exclusions
+- Never assume a claim value for a brand, model or part without a stated reimbursement.
+- A denied claim is not recoverable unless the person names a reason it can be resubmitted.
+
+Alternative explanation — A distributor or another party filed the claim, or the part was outside its warranty term, so no claim was due.
+Stop condition — Stop if every sampled warranty job has a filed claim or a valid reason for none.
+
+Records and fields
+- Dispatch or job system (job ID, completed date, job type, warranty flag, equipment model code, part code)
+- Claim log or manufacturer portal export (job ID or equipment code, claim number, filed date, status, amount claimed, amount paid)
+
+Worksheet — Warranty claim tracker
+Columns: job ID | completed date | warranty type (manufacturer, distributor, goodwill) | claim status | filing deadline | claim value if known | currency | customer charged for covered work (yes, no, unknown) | next step | owner
+
+## Method G. Price Realization
+
+Invoiced prices that differ from the booked or quoted price in either direction, including discounts, refunds, credits, add-ons and price surprises.
+
+Evidence
+- Booked or quoted price and invoiced price for the same job
+- The type of each change and the role that approved it
+- Refunds or credits issued after invoicing, by job
+
+Rules
+- Price change = invoiced price - booked price, per job.
+- Keep changes below booked and changes above booked separate. Never net them against each other.
+- Effective price = invoiced price - refunds and credits on the same job.
+- Classify each change: approved discount, unapproved discount, refund or credit, approved add-on, price correction or unknown.
+- Only unapproved discounts and unknown changes below booked are possible leakage. Report approved discounts as a pricing choice. Do not count them as lost.
+- A price above the quote is a complaint risk, never a gain. Flag each increase above booked with no recorded customer approval as a complaint and refund risk.
+- Group by job type or technician code only when each group has at least 5 jobs. Otherwise list jobs.
+
+Exclusions
+- Scope the customer approved during the job is not a price change.
+- Taxes, financing fees and pass-through permit fees are not price.
+- Do not compare a booked price to a deposit or partial invoice.
+
+Alternative explanation — The booked price was a range, a diagnostic fee or a minimum, so the final price was always going to differ.
+Stop condition — Stop if every sampled change below booked was approved and every change above booked has a recorded customer approval.
+
+Records and fields
+- Booking, estimate or dispatch system (job ID, job type, booked price, booked date, technician code)
+- Invoicing or accounting (invoice number, job ID, invoice amount, discount line, discount reason, approved by role)
+- Refunds and credits (job ID, credit amount, credit date, reason)
+
+Worksheet — Price change log
+Columns: job ID | job type | technician code | booked | invoiced | change | direction (below, above) | change type | approved by role | refund or credit | effective price | currency
+
+## Method H. First-Visit Completion
+
+Jobs that needed another trip to finish the same job because of missing parts, missing information, unfinished work or a failed fix.
+
+Evidence
+- Jobs finished last month, and how many needed more than one visit
+- The reason for each return trip
+- Extra hands-on minutes and drive minutes per return trip, kept separate
+- Whether the return trip was billed
+
+Rules
+- First-visit completion rate = jobs finished on the first visit / all jobs finished. Say so when the total is unknown.
+- Extra trips = total visits on repeat jobs - number of repeat jobs.
+- If planned multi-visit jobs have not been ruled out, say the trips and hours may include them. Do not call the total a minimum.
+- Staff hours per period = extra trips x (extra hands-on minutes + drive minutes per trip) / 60. Show drive minutes as their own line when given separately.
+- Unbilled trip cost uses only a cost or rate the person supplied. Without one, report hours.
+- Group returns by reason: part not on the truck, part on order, missing information at booking, work not finished, fix failed, customer not available.
+
+Exclusions
+- A planned multi-visit job (permit, staged install, ordered equipment) is not a repeat visit.
+- A reschedule the customer asked for is not a failure.
+- Waiting for a part to arrive is delay, not labor.
+
+Alternative explanation — The first visit was a diagnostic by design, or the needed part could not be known before arrival.
+Stop condition — Stop after two weeks if the rate of repeat visits for the targeted reason is not on track for the agreed target, such as less than a third lower when the target is half, or if failed-fix callbacks rise.
+
+Records and fields
+- Dispatch or job system (job ID, visit ID, visit date, technician code, visit outcome, return reason)
+- Truck stock or inventory (part code, truck code, used on job ID)
+- Invoicing (job ID, trip or labor line, amount)
+
+Worksheet — Return visit log
+Columns: job ID | visits | planned multi-visit (yes, no) | return reason | hands-on minutes per return | drive minutes per return | trip billed (yes, no) | amount if known | currency | what would have prevented it
+
+## Additional checks for Methods A to E
+
+When comparing several comparable jobs under A, rank the cost variances and give one check that could disprove the cause. Separate ad-driven revenue from contribution.
+For B, assess the share with a stable layout separately from the rest. For a pilot, name critical fields, human approval, baseline effort, correction time and the quality measure. Describe how errors will be found.
+For C, pair the metric with one decision, owner, existing fields, reliability check, threshold to test and action owner. Define numerator, denominator where relevant, exclusions and refresh cadence. This covers overlooked data as well as conflicting reports.
+For D, map the real handoffs and measure throughput or cycle time and quality. Compare hands-on time separately from delays.
+For E, handle partial invoices and contract terms before estimating amounts. Give each exception a reason, amount only if known, verification step and owner.
+
+## Method D for Property Operations Check
+
+Maintenance — Request → Assignment → Vendor acceptance → Visit → Completion → Verification
+Unit turns — Move-out → Inspection → Vendor work → Reinspection → Rent-ready → Move-in
+Match timestamps by property + unit + turn ID, or work-order ID, with codes in place of names.
+
+- Planned holds, vendor waits, inspection delays and hands-on work are counted separately.
+- Reopened tickets, work done at the same time and missing events can change these times.
+- A delayed unit is not proof of a full day of lost rent.
+- Merge overlapping intervals for the same case before adding elapsed hours. Keep vendor completion and inspection clearance separate.
+- Where supplied, divide affected cases by total cases for the affected share. Use only extra active minutes to get staff hours.
+- Give the stage-aging table or template, one owner and a 30-day test.
+
+Records and fields
+- Maintenance or turn board (property code, unit code, turn or work-order ID, stage, timestamp)
+- Inspection log (turn or work-order ID, inspected time, cleared time, failed reason)
+
+Worksheet — Stage aging table
+
+## Illustrative incidents
+
+- Workflow Check — A coordinator copies 36 approved changes a month between a change log and billing records.
+- Revenue Leakage Finder — Three jobs were completed last week and only two appear on an invoice.
+- Profit Margin Analyzer — A job approved at $8,000 finished at $9,200.
+- Automation Opportunity Finder — Customer orders arrive as PDFs in many layouts and someone types each one in.
+- Business Data Assessment — Dispatch shows $120,000 completed and accounting shows $105,000 collected.
+- Property Operations Check — A vendor marked a unit complete Monday at noon and inspection cleared it Wednesday at noon.
+- Warranty Claim Recovery — A compressor was replaced under manufacturer warranty last month and the labor claim was never filed.
+- Price Realization — A job booked at $250 was invoiced at $180 with no discount reason recorded.
+- First-Visit Completion — A water heater job took two trips because the right valve was not on the truck.
+
+## Possible causes when a problem comes back
+
+Consider only causes supported by the person's facts. If none fits, state what is unknown and how to check it.
+
+- a handoff nobody owns
+- a job closed without a billing step
+- an estimate never compared with actual cost
+- two reports counting different things
+- a repeated task with no check
+- a unit turn waiting on one approval

@@ -1,0 +1,23 @@
+{
+  "name": "data-stream-consulting-advisor",
+  "displayName": "Business Analytics & AI Advisor",
+  "version": "1.5.1",
+  "description": "Bring one business problem. Answer up to five questions to identify a possible source of missed revenue, extra cost or repetitive work. Get a calculation you can check, the records you need and a practical 30-day test.",
+  "author": {
+    "name": "Data Stream Consulting",
+    "email": "support@datastreamconsulting.org",
+    "url": "https://datastreamconsulting.org"
+  },
+  "homepage": "https://datastreamconsulting.org",
+  "supportUrl": "https://datastreamconsulting.org",
+  "privacyPolicyUrl": "https://datastreamconsulting.org/privacy",
+  "icon": "./assets/icon.svg",
+  "keywords": [
+    "business",
+    "operations",
+    "analytics",
+    "billing",
+    "job costing",
+    "property management"
+  ]
+}
